@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF8">
+<title>꿀템발견 · 번호별 링크 허브</title>
+<style>
+  :root{
+    --cream:#FFFDF8;
+    --cream-2:#FFF6E9;
+    --slate:#1E293B;
+    --slate-2:#334155;
+    --muted:#64748B;
+    --coral:#FF6B35;
+    --coral-dark:#E8551F;
+    --honey:#FFD166;
+    --line:#EFE1CF;
+    --white:#FFFFFF;
+    --good:#0F8A5F;
+    --warn:#B45309;
+    --shadow:0 8px 24px rgba(30,41,59,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--slate);
+    background:
+      radial-gradient(520px 320px at 100% -60px, rgba(255,209,102,.35), transparent 70%),
+      radial-gradient(420px 300px at -40px 240px, rgba(255,107,53,.10), transparent 70%),
+      var(--cream);
+    line-height:1.45;
+    letter-spacing:-0.01em;
+    min-height:100vh;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px 40px}
+
+  /* ── header ── */
+  header{padding:22px 2px 12px;display:flex;align-items:center;gap:12px}
+  .logo{
+    width:52px;height:52px;border-radius:16px;flex:0 0 auto;
+    background:linear-gradient(145deg,#FF8A4C 0%,#FF6B35 55%,#F0561E 100%);
+    box-shadow:0 6px 14px rgba(255,107,53,.30);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .logo svg{width:34px;height:34px;display:block}
+  .brand h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-0.02em;line-height:1.15}
+  .brand p{margin:3px 0 0;font-size:12.5px;color:var(--muted);font-weight:500}
+  .brand p b{color:var(--coral);font-weight:700}
+
+  /* ── disclosure ── */
+  .disclosure{
+    background:#FFF8EE;border:1.5px solid #FFD9B8;border-radius:16px;
+    padding:12px 14px;font-size:12.5px;color:#7C3A12;line-height:1.5;
+    display:flex;gap:9px;align-items:flex-start;
+  }
+  .disclosure .mark{
+    flex:0 0 auto;width:20px;height:20px;border-radius:50%;
+    background:var(--coral);color:#fff;font-size:12px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;margin-top:1px
+  }
+  .disclosure b{font-weight:800;color:#7C2D12}
+  .disclosure small{display:block;margin-top:3px;font-size:11.5px;color:#8A5A3B;font-weight:500}
+
+  /* ── search + chips ── */
+  .controls{position:sticky;top:0;z-index:20;margin:14px -16px 0;padding:10px 16px 12px;
+    background:linear-gradient(180deg, rgba(255,253,248,.98) 78%, rgba(255,253,248,0));backdrop-filter:blur(6px)}
+  .search{position:relative}
+  .search .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:#A8A29E}
+  .search input{
+    width:100%;height:50px;border-radius:16px;border:1.5px solid var(--line);
+    background:var(--white);padding:0 46px 0 44px;font-size:16px;color:var(--slate);
+    font-family:inherit;outline:none;box-shadow:0 3px 10px rgba(30,41,59,.05);
+  }
+  .search input::placeholder{color:#A8A29E;font-size:14.5px}
+  .search input:focus{border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,107,53,.12)}
+  .search .clear{
+    position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    width:32px;height:32px;border-radius:50%;border:0;background:#F1EAE0;color:#78716C;
+    font-size:16px;font-weight:700;display:none;align-items:center;justify-content:center;cursor:pointer
+  }
+  .search.has-value .clear{display:flex}
+  .chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1.5px solid var(--line);background:var(--white);color:var(--slate-2);
+    height:38px;padding:0 15px;border-radius:999px;font-size:14px;font-weight:700;font-family:inherit;
+    cursor:pointer;transition:.15s;display:flex;align-items:center;gap:6px
+  }
+  .chip .n{font-size:11.5px;font-weight:700;color:#A8A29E}
+  .chip[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:#fff}
+  .chip[aria-pressed="true"] .n{color:var(--honey)}
+
+  .count{margin:14px 4px 10px;font-size:12.5px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  .count b{color:var(--coral);font-weight:800}
+
+  /* ── cards ── */
+  .card{
+    background:var(--white);border:1.5px solid var(--line);border-radius:22px;
+    padding:18px 16px 16px;margin-bottom:14px;box-shadow:var(--shadow);position:relative;overflow:hidden
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent,var(--coral))}
+  .card[data-cat="주방·생활"]{--accent:#14B8A6}
+  .card[data-cat="가전 비교"]{--accent:#FF6B35}
+
+  .card-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .no{
+    flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:var(--slate);color:var(--honey);
+    font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;letter-spacing:-0.02em
+  }
+  .tags{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .pick{font-size:13px;font-weight:800;color:var(--coral-dark)}
+  .cat{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .price{margin-left:auto;text-align:right;font-size:22px;font-weight:900;color:var(--slate);letter-spacing:-0.03em;white-space:nowrap}
+  .price small{font-size:14px;font-weight:800;margin-left:1px}
+  .price-note{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:1px}
+
+  .card h2{margin:0 0 8px;font-size:17.5px;font-weight:800;line-height:1.35;letter-spacing:-0.02em}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:#F8F2E9;color:var(--slate-2);display:inline-flex;align-items:center;gap:4px}
+  .pill.star{background:#FFF4D6;color:#8A5A00}
+  .pill.rocket{background:#E8F3FF;color:#1D4ED8}
+  .specs{font-size:13px;font-weight:700;color:var(--slate-2);background:#FBF6EF;border-radius:12px;padding:9px 11px;margin-bottom:11px;line-height:1.5}
+
+  .pc{margin:0 0 7px;font-size:13.5px;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+  .pc .b{flex:0 0 auto;width:19px;height:19px;border-radius:50%;font-size:11.5px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .pro{color:#1F3A2E;font-weight:700}
+  .pro .b{background:var(--good)}
+  .con{color:#6B3410;font-weight:600}
+  .con .b{background:#E08A2E}
+
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:6px;margin-top:13px;
+    height:50px;border-radius:15px;background:linear-gradient(135deg,#FF7A45 0%,#FF6B35 55%,#F0561E 100%);
+    color:#fff;font-size:15.5px;font-weight:800;text-decoration:none;
+    box-shadow:0 6px 16px rgba(255,107,53,.28);letter-spacing:-0.01em
+  }
+  .cta:active{transform:translateY(1px)}
+  .fine{margin-top:8px;text-align:center;font-size:10.5px;color:#9A8F80;font-weight:500}
+
+  .empty{display:none;text-align:center;padding:46px 16px;color:var(--muted);font-size:14px;font-weight:600}
+  .empty b{display:block;font-size:34px;margin-bottom:8px}
+  .empty.on{display:block}
+
+  footer{margin-top:22px;padding:16px 4px 0;border-top:1.5px dashed #E7D8C4;font-size:11.5px;color:#8A7F70;line-height:1.65}
+  footer b{color:var(--slate-2)}
+  footer .fnote{display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="21" cy="21" r="12.5" fill="#FFE08A" stroke="#FFFFFF" stroke-width="4"/>
+        <path d="M30.5 30.5 L40 40" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M17 13.5 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z" fill="#FFFFFF"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <h1>꿀템발견</h1>
+      <p>영상에서 본 번호, 여기서 바로 확인 · <b>@kkultem_balgyeon</b></p>
+    </div>
+  </header>
+
+  <section class="disclosure" aria-label="쿠팡 파트너스 고지">
+    <span class="mark">!</span>
+    <div>
+      <b>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b>
+      <small>가격·평점·리뷰·재고는 2026-12-21 13:45 KST 쿠팡 조회 기준이며, 조회 시점 이후 변동될 수 있습니다.</small>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="search" id="searchBox">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="번호·상품명 검색 (예: 02, 에어프라이어)" aria-label="번호 또는 상품명 검색">
+      <button type="button" class="clear" id="clearBtn" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="chips" role="group" aria-label="카테고리 필터">
+      <button type="button" class="chip" data-cat="전체" aria-pressed="true">전체 <span class="n">4</span></button>
+      <button type="button" class="chip" data-cat="주방·생활" aria-pressed="false">주방·생활 <span class="n">1</span></button>
+      <button type="button" class="chip" data-cat="가전 비교" aria-pressed="false">가전 비교 <span class="n">3</span></button>
+    </div>
+  </div>
+
+  <div class="count" aria-live="polite"><span id="countText">전체 <b>4</b>개 상품</span><span id="modeText"></span></div>
+
+  <main id="list">
+
+    <!-- 01 -->
+    <article class="card" data-no="01" data-cat="주방·생활"
+      data-key="01 1 코멧 싱크대 배수구 거름망 500개 코멧 주방 생활 물막이 거름망 기존 샘플">
+      <div class="card-top">
+        <div class="no">01</div>
+        <div class="tags"><span class="pick">기존 샘플</span><span class="cat">주방·생활</span></div>
+        <div class="price">4,990<small>원</small><span class="price-note">500개 · 1개당 10원</span></div>
+      </div>
+      <h2>코멧 싱크대 배수구 거름망 500개</h2>
+      <div class="meta">
+        <span class="pill star">★ 4.5</span>
+        <span class="pill">리뷰 21,784</span>
+        <span class="pill rocket">로켓배송</span>
+      </div>
+      <div class="specs">500매 · 12×8cm · 폴리에스테르·폴리에틸렌 · 약 100℃ 내열</div>
+      <p class="pc pro"><span class="b">✓</span><span>고무밴드로 배수구에 씌우기만 하면 끝, 500매 대용량</span></p>
+      <p class="pc con"><span class="b">!</span><span>배수구보다 작거나 잘 찢어진다는 리뷰가 일부 있어요</span></p>
+      <a class="cta" href="https://link.coupang.com/a/jECoxfhTs5" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 가격 확인 →</a>
+      <div class="fine">2026-12-21 12:27 KST 조회 · 가격·재고 변동 가능</div>
+    </article>
+
+    <!-- 02 -->
+    <article class="card" data-no="02" data-cat="가전 비교"
+      data-key="02 2 홈플래닛 에어프라이어 5l kz-5001 가성비 픽 가전 비교 39,990">
+      <div class="card-top">
+        <div class="no">02</div>
+        <div class="tags"><span class="pick">가성비 픽</span><span class="cat">가전 비교 · 에어프라이어</span></div>
+        <div class="price">39,990<small>원</small><span class="price-note">로켓배송</span></div>
+      </div>
+      <h2>홈플래닛 에어프라이어 5L</h2>
+      <div class="meta">
+        <span class="pill star">★ 4.7</span>
+        <span class="pill">리뷰 1,172</span>
+        <span class="pill rocket">로켓배송</span>
+      </div>
+      <div class="specs">5L · 1500W · 80~200℃ · 최대 60분 · 다이얼 2개 · 논스틱 코팅 바스켓</div>
+      <p class="pc pro"><span class="b">✓</span><span>5L·1500W를 4만 원대에 — 다이얼 두 개로 복잡함 없는 가성비 기본형</span></p>
+      <p class="pc con"><span class="b">!</span><span>작동 표시등이 없고, 화력이 약하다거나 금방 고장 났다는 낮은 별점 리뷰가 일부 있어요</span></p>
+      <a class="cta" href="https://link.coupang.com/a/jEE8N5Uf4C" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 가격 확인 →</a>
+      <div class="fine">2026-12-21 13:40 KST 조회 · 가격·재고 변동 가능</div>
+    </article>
+
+    <!-- 03 -->
+    <article class="card" data-no="03" data-cat="가전 비교"
+      data-key="03 3 oyeah 저소음 에어프라이어 5.0l 시각화 대용량 균형 인기 픽 가전 비교 49,800">
+      <div class="card-top">
+        <div class="no">03</div>
+        <div class="tags"><span class="pick">균형·인기 픽</span><span class="cat">가전 비교 · 에어프라이어</span></div>
+        <div class="price">49,800<small>원</small><span class="price-note">로켓배송</span></div>
+      </div>
+      <h2>OYEAH 저소음 에어프라이어 5.0L 시각화 대용량</h2>
+      <div class="meta">
+        <span class="pill star">★ 4.8</span>
+        <span class="pill">리뷰 6,106</span>
+        <span class="pill rocket">로켓배송</span>
+      </div>
+      <div class="specs">5.0L · 1500W · 80~200℃ · LED 터치 · 6가지 자동메뉴 · 투명창 · 저소음</div>
+      <p class="pc pro"><span class="b">✓</span><span>5L·1500W에 투명창·6가지 자동메뉴·저소음까지, 리뷰 6천 돌파한 인기 균형형</span></p>
+      <p class="pc con"><span class="b">!</span><span>타이머를 1분 단위로 못 맞추고 뒤집어야 하는 조리가 번거롭다는 의견, 일부 초기 불량·배송 지연 리뷰가 있어요</span></p>
+      <a class="cta" href="https://link.coupang.com/a/jEE8ObJbPw" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 가격 확인 →</a>
+      <div class="fine">2026-12-21 13:41 KST 조회 · 가격·재고 변동 가능</div>
+    </article>
+
+    <!-- 04 -->
+    <article class="card" data-no="04" data-cat="가전 비교"
+      data-key="04 4 루니엘 글라스 에어프라이어 5.5l 유리 글라스 rne-af5549 프리미엄 스펙 픽 가전 비교 89,700">
+      <div class="card-top">
+        <div class="no">04</div>
+        <div class="tags"><span class="pick">프리미엄·스펙 픽</span><span class="cat">가전 비교 · 에어프라이어</span></div>
+        <div class="price">89,700<small>원</small><span class="price-note">쿠폰 적용가 · 기본 94,000원</span></div>
+      </div>
+      <h2>최신형 에어프라이어 유리 글라스 대용량 저소음 5.5L <span style="font-weight:700;color:#64748B;font-size:14px">루니엘 글래시 화이트</span></h2>
+      <div class="meta">
+        <span class="pill star">★ 4.7</span>
+        <span class="pill">리뷰 3,472</span>
+        <span class="pill rocket">로켓배송</span>
+      </div>
+      <div class="specs">5.5L 통유리 · 1200W · 65~200℃(5℃ 단위) · 60분 · 11가지 모드 · SUS 304</div>
+      <p class="pc pro"><span class="b">✓</span><span>5.5L 5mm 통유리라 조리 과정이 훤히 — 65~200℃ 5℃ 단위·11가지 모드</span></p>
+      <p class="pc con"><span class="b">!</span><span>1200W로 화력이 약하다는 의견과 3개월 만의 터치 고장·에러 코드 불만이 일부 있어요</span></p>
+      <a class="cta" href="https://link.coupang.com/a/jEE8OgWzls" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 가격 확인 →</a>
+      <div class="fine">2026-12-21 13:43 KST 조회 · 가격·재고 변동 가능</div>
+    </article>
+
+    <div class="empty" id="empty"><b>🔍</b>해당 번호·검색어의 상품이 없어요.<br>번호(01~04)나 카테고리를 다시 선택해 주세요.</div>
+  </main>
+
+  <footer>
+    <b>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b>
+    <span class="fnote">· 가격·평점·리뷰·재고·배송 정보는 2026-12-21 13:45 KST 쿠팡 조회 기준이며, 쿠팡의 할인·쿠폰·옵션·재고 상황에 따라 달라질 수 있습니다. 구매 전 상품 페이지에서 최종 가격과 조건을 확인해 주세요.</span>
+    <span class="fnote">· 낮은 별점 리뷰의 공통 불만은 공개 리뷰를 요약한 것이며, 모든 제품에 해당하는 것은 아닙니다.</span>
+    <span class="fnote">· 본 페이지의 상품 정보는 상품 상세페이지·공개 리뷰를 근거로 정리했으며, 1인칭 사용 후기가 아닙니다.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var searchBox = document.getElementById('searchBox');
+  var clearBtn = document.getElementById('clearBtn');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var countText = document.getElementById('countText');
+  var modeText = document.getElementById('modeText');
+  var empty = document.getElementById('empty');
+  var activeCat = '전체';
+
+  function norm(s){ return (s || '').toLowerCase().replace(/\s+/g, ''); }
+
+  function apply(){
+    var raw = q.value.trim();
+    var query = norm(raw);
+    var isNum = /^[0-9]{1,2}$/.test(raw);
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (activeCat === '전체') || (card.getAttribute('data-cat') === activeCat);
+      var no = card.getAttribute('data-no');
+      var text = norm(card.getAttribute('data-key') + ' ' + card.getAttribute('data-no') + ' ' + card.querySelector('h2').innerText + ' ' + card.querySelector('.specs').innerText);
+      var match = true;
+      if (isNum) {
+        match = (String(parseInt(no, 10)) === String(parseInt(raw, 10)));
+      } else if (query) {
+        match = text.indexOf(query) !== -1;
+      }
+      var show = catOk && match;
+      card.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    empty.classList.toggle('on', shown === 0);
+    searchBox.classList.toggle('has-value', raw.length > 0);
+    countText.innerHTML = (activeCat === '전체' ? '전체' : activeCat) + ' <b>' + shown + '</b>개 상품';
+    modeText.textContent = raw ? '검색어: "' + raw + '"' : '';
+  }
+
+  q.addEventListener('input', apply);
+  clearBtn.addEventListener('click', function(){ q.value=''; q.focus(); apply(); });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeCat = chip.getAttribute('data-cat');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
